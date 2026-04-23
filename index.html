@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fake SMS Detection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+  <div class="logo">SMS Spam Detector</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About Project</a></li>
+    <li><a href="#working">How It Works</a></li>
+    <li><a href="#model">Model Info</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="container">
+  <h1>Smart Spam Shield</h1>
+  <p class="subtitle">Real-time AI protection against fraud</p>
+
+  <form method="POST" action="/">
+    <textarea name="review" placeholder="Type here..." required></textarea>
+    <button type="submit">Scan Message</button>
+  </form>
+
+  {% if prediction %}
+    {% if "Fake" in prediction or "❌" in prediction %}
+      <div class="result fake">{{ prediction }}</div>
+    {% elif "Genuine" in prediction or "✅" in prediction %}
+      <div class="result genuine">{{ prediction }}</div>
+    {% else %}
+      <div class="result">{{ prediction }}</div>
+    {% endif %}
+  {% endif %}
+</div>
+<!-- ================= ABOUT ================= -->
+<section id="about" class="info-section">
+  <h2>About Project</h2>
+  <p>
+    This SMS Spam Detection System is a machine learning based application
+    that identifies whether a given SMS message is Spam or Genuine.
+    It helps users avoid fraud, scams, and unwanted messages.
+  </p>
+</section>
+
+<!-- ================= WORKING ================= -->
+<section id="working" class="info-section">
+
+  <h2>How It Works</h2>
+
+    <div class="info-section-container">
+  <div class="card-body">
+    User enters SMS text
+    </div>
+    </div>
+
+
+      <div class="card-body">
+
+    Text preprocessing using NLP
+
+       </div>
+    <div class="card-body">
+    Text preprocessing using NLP
+
+</div>
+
+
+  <div class="card-body">
+    Text converted into vectors (TF-IDF)
+    ML model predicts Spam or Ham
+  </div>
+ </div>
+  </div><div>
+</section>
+
+<!-- ================= MODEL ================= -->
+<section id="model" class="info-section">
+  <h2>Model Information</h2>
+  <ul>
+    <li>Algorithm Used: Naive Bayes / SVM</li>
+    <li>Dataset: SMS Spam Collection Dataset</li>
+    <li>Accuracy: ~98%</li>
+    <li>Language: Python</li>
+  </ul>
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <p>Mini Project | <span>TE CS / IT</span></p>
+  <p>© 2026 Fake SMS Detection System</p>
+</footer>
+
+</body>
+</html>
